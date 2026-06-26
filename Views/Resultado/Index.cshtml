@@ -1,0 +1,60 @@
+﻿@model IEnumerable<Trivia.Models.Resultado>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Pregunta
+            </th>
+            <th>
+               Respuesta
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdPartida)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+                <td>
+                    @* Mostrar el nombre de la categoría usando ViewData *@
+                    @{
+                        var preguntasNom = string.Empty;//inicaliza en cadena vacia
+                        if (ViewData["Preguntas"] is Dictionary<int, string> preguntasDiccionario)// valida si es un dictionary de entero y cadena
+                            preguntasDiccionario.TryGetValue(item.IdPregunta, out preguntasNom); /*Buscar el nombre de la categoría por IdCategoria*/
+                    }
+                    @preguntasNom<!--Rederiza el valor de la variable y la muestra en la vista-->
+                </td>
+                <td>
+                    @* Mostrar el nombre de la categoría usando ViewData *@
+                    @{
+                        var respuesatNom = string.Empty;//inicaliza en cadena vacia
+                        if (ViewData["Respuestas"] is Dictionary<int, string> rsDiccionario)// valida si es un dictionary de entero y cadena
+                            rsDiccionario.TryGetValue(item.IdRespuestaRes, out respuesatNom); /*Buscar el nombre de la categoría por IdCategoria*/
+                    }
+                    @respuesatNom<!--Rederiza el valor de la variable y la muestra en la vista-->
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdPartida)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id=item.IdPartida }) |
+                @Html.ActionLink("Details", "Details", new { id=item.IdPartida }) |
+                @Html.ActionLink("Delete", "Delete", new { id=item.IdPartida })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

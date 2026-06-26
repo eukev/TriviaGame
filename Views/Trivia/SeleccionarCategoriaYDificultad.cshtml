@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Seleccionar Categoría y Dificultad";
+}
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="~/css/estilos.css" asp-append-version="true" />
+</head>
+<h1>Seleccionar Categoría y Dificultad</h1>
+
+<form asp-action="MostrarPreguntas" method="get">
+    <div>
+        <label for="categoriaId">Categoría</label>
+        <select style="background-color:rgba(10, 10, 30, 0.95);color: #00ffff;font-family: 'Orbitron', sans-serif;border-color:white" id="categoriaId" name="categoriaId">
+            @foreach (var categoria in ViewBag.Categorias as List<Trivia.Models.Categoria>)
+            {
+                <option value="@categoria.IdCategoria">@categoria.NombreCategoria</option>
+            }
+        </select>/
+    </div>
+    <br />
+    <div>
+        <label for="dificultad">Dificultad</label>
+        <select style="background-color:rgba(10, 10, 30, 0.95);color: #00ffff;font-family: 'Orbitron', sans-serif;border-color:white" id="dificultad" name="dificultad">
+            @foreach (var dificultad in ViewBag.Dificultades as List<string>)
+            {
+                <option value="@dificultad">@dificultad</option>
+            }
+        </select>
+    </div>
+    <br />
+    <button class="klk" style="background-color:rgba(10, 10, 30, 0.95);border-color:#101030;" type="submit">Comenzar Trivia</button>
+</form>

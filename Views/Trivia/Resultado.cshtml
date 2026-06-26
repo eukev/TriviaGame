@@ -1,0 +1,16 @@
+﻿
+@{
+    ViewData["Title"] = "Resultado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="~/css/estilos.css" asp-append-version="true" />
+</head>
+
+<h1>Resultado Final</h1>
+
+<p>¡Felicidades! Tu puntaje es: @ViewBag.Puntaje</p>
+
+<a href="@Url.Action("Index", "Home")">Volver al Inicio </a>
+

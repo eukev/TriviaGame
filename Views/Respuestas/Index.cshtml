@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Trivia.Models.OpRespuesta>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdRespuesta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdPregunta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Respuesta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EsCorrecta)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdRespuesta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdPregunta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Respuesta)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EsCorrecta)
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { id=item.IdRespuesta }) |
+                @Html.ActionLink("Details", "Details", new { id=item.IdRespuesta }) |
+                @Html.ActionLink("Delete", "Delete", new { id=item.IdRespuesta })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

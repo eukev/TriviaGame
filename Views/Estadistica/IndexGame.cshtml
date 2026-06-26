@@ -1,0 +1,56 @@
+﻿@model IEnumerable<Trivia.Models.Estadistica>
+
+@{
+    ViewData["Title"] = "IndexGame";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="~/css/estilos.css" asp-append-version="true" />
+</head>
+<body style="background-color:black">
+    <br />
+
+<h2 style="color:whitesmoke">TOP 5 MEJORES</h2>
+
+    <hr />
+    <br />
+<div align="center">
+<table class="table" style="width:700px;align-content:center;height:400PX">
+    <thead>
+        <tr>
+            
+            <th style="color:darkviolet;align-content:center">
+                Jugador
+            </th>
+                <th style="color:darkviolet">
+                @Html.DisplayNameFor(model => model.Puntaje) Global
+            </th>
+           
+        </tr>
+    </thead>
+    <tbody style="align-content:center">
+@foreach (var item in Model) {
+                    <tr style="align-content:center">
+                        <td style="color:white;align-content:center">
+                    @{
+                        var NickJugador = string.Empty;//inicaliza en cadena vacia
+                        if (ViewData["namejuagdor"] is Dictionary<int, string> jugadorDictionary)// valida si es un dictionary de entero y cadena
+                            jugadorDictionary.TryGetValue(item.IdJugador, out NickJugador); /*Buscar el nombre del jugador por Id*/
+                    }
+                            <p align="center">@NickJugador</p><!--Rederiza el valor de la variable y la muestra en la vista-->
+                            <hr />
+                </td>
+                    <td style="color:deeppink;align-content:center">
+                            <p align="center">@Html.DisplayFor(modelItem => item.Puntaje)</p>
+                            <hr />
+            </td>
+              
+        </tr>
+                    
+}
+    </tbody>
+</table>
+        <h2>Tu Puntaje @ViewBag.NombreUsuario es de @ViewBag.Puntos pts</h2>
+</div>
+</body>

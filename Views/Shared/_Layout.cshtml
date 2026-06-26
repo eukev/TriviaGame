@@ -1,0 +1,59 @@
+﻿@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
+@{
+
+    var userId = Context.Request.Cookies["UserId"];
+    var user = Context.Request.Cookies["UserName"];
+}
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Trivia</title>
+
+    <link rel="stylesheet" href="~/Trivia.styles.css" asp-append-version="true" />
+</head>
+<body style="overflow:auto;">
+    <header>
+
+           
+            <nav class="navbar">
+            <div class="logo"><a href="@Url.Action("Index", "Home")">Trivia Gamer</a></div>
+               
+                <div class="user-info">
+                    
+               
+                    @if (userId != null)
+                    {
+                    <span class="username">¡Hola, @user!</span>
+
+                        <form method="post" action="@Url.Action("Logout", "Home")" class="ms-auto">
+                            <button class="logout-btn" type="submit">Cerrar sesión</button>
+                        </form>
+                    }
+                    
+                </div>
+            </nav>
+
+    </header>
+    <div class="container" style="padding-bottom:50px;">
+        <main>
+            @RenderBody()
+        </main>
+       
+    </div><div style="margin-top:150px;"></div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>&copy; 2025 Trivia Gamer. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
+
+
+<!-- Mostrar el botón de "Cerrar sesión" solo si el usuario está autenticado -->

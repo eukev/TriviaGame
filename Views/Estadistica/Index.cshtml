@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Trivia.Models.Estadistica>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.IdEstadistica)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IdJugador)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Puntaje) Global
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdEstadistica)
+            </td>
+            <td>
+                    @* Mostrar el nombre de la categoría usando ViewData *@
+                    @{
+                        var NickJugador = string.Empty;//inicaliza en cadena vacia
+                        if (ViewData["namejuagdor"] is Dictionary<int, string> jugadorDictionary)// valida si es un dictionary de entero y cadena
+                            jugadorDictionary.TryGetValue(item.IdJugador, out NickJugador); /*Buscar el nombre de la categoría por IdCategoria*/
+                    }
+                    @NickJugador<!--Rederiza el valor de la variable y la muestra en la vista-->
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Puntaje)
+            </td>
+            <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.IdEstadistica }) |
+                @Html.ActionLink("Details", "Details", new {id = item.IdEstadistica }) |
+                @Html.ActionLink("Delete", "Delete", new {id = item.IdEstadistica })
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

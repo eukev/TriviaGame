@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="~/css/estilos.css" asp-append-version="true" />
+</head>
+<body style="background-color:black;overflow:auto">
+    <br/>
+    
+<div align="center" >
+            <br /> <h2 align="center" style="color:aliceblue">Iniciar sesión</h2>
+            <br /> <br />
+<form method="post" action="@Url.Action("InicioSesion", "Login")" align="center" style="color:white;width:200px;">
+    <div class="form-group">
+        <label for="nick">Usuario</label>
+                    <input type="text" name="nick" id="nick" class="form-control" required style="background-color:transparent;border-top:none;border-left:none;border-right:none;color:floralwhite" />
+    </div>
+    <br/>
+    <div class="form-group">
+        <label for="contrasena">Contraseña</label>
+        <input type="password" name="contrasena" id="contrasena" class="form-control" required style="background-color:transparent;border-top:none;border-left:none;border-right:none;color:floralwhite" />
+    </div>
+    <br />
+    <br />
+            <button style="background-color:rgba(10, 10, 30, 0.95);border-color:#101030;" type="submit" class="btn btn-primary klk">Iniciar sesión</button>
+         <br />
+</form>
+
+        
+            @if (TempData["Error"] != null)
+            {
+                <div class="error">
+                    <br />
+                    @TempData["Error"]
+                </div>
+            }
+            <br />
+            <p style="color:white">No tienes una cuenta? <a style="color:darkviolet" href="@Url.Action("Create", "Jugador")">Regístrate aquí</a></p>
+            <br />
+            <!--<p style="color:white">No recuerdas tu password? <a style="color:darkviolet" href="@Url.Action("SendEmail", "Email")">Click aqui</a></p>-->
+     
+    </div>
+</body>
+  

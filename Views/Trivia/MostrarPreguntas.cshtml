@@ -1,0 +1,90 @@
+﻿@{
+    ViewBag.Title = "Preguntas de la Trivia";
+}
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="~/css/estilos.css" asp-append-version="true" />
+</head>
+<h1>Preguntas - Dificultad: @ViewBag.Dificultad</h1>
+<h2>Responde la siguiente pregunta</h2>
+<form asp-action="RegistrarRespuestas" method="post" id="triviaForm">
+    @foreach (var pregunta in Model)
+    {
+        <div class="pregunta" id="pregunta_@pregunta.IdPregunta" style="display: none;">
+            <h3>@pregunta._Pregunta</h3>
+            @foreach (var opcion in pregunta.Opciones)
+            {
+                <div>
+                    <label class="input la res" for="opcion_@opcion.IdRespuesta">
+                        <input class="rad" type="radio" name="respuestas[@pregunta.IdPregunta]" value="@opcion.IdRespuesta" id="opcion_@opcion.IdRespuesta" style="visibility:visible" />
+                        @opcion.Respuesta
+                    </label>
+                </div>
+            }
+        </div>
+    }
+
+    <button type="button" class="res" id="enviarRespuestaBtn">Siguiente Pregunta</button> 
+</form>
+
+<p id="temporizador">Tiempo restante: @ViewBag.TiempoPorPregunta segundos</p>
+
+<div id="barraTiempoContainer" style="width: 100%; background-color: #f3f3f3; height: 30px; border-radius: 5px; overflow: hidden;">
+    <div id="barraTiempo" style="height: 100%; background-color: green; width: 100%;"></div>
+</div>
+
+<script>
+    let tiempoRestante = @ViewBag.TiempoPorPregunta;
+    let tiempoTotal = tiempoRestante; // Guardar el tiempo total
+    let barraTiempo = document.getElementById("barraTiempo");
+    let preguntas = document.querySelectorAll(".pregunta");
+    let indicePreguntaActual = 0; // Índice de la pregunta actual
+    let intervalo;
+    function mostrarPregunta(indice) {
+        // Ocultar todas las preguntas
+        preguntas.forEach(pregunta => pregunta.style.display = "none");
+        // Mostrar la pregunta actual
+        preguntas[indice].style.display = "block";
+    }
+
+    function iniciarTemporizador() {//funcion del temp
+        let contador = document.getElementById("temporizador");
+          // Detener cualquier intervalo para evitar bugs
+    if (intervalo) {
+        clearInterval(intervalo);
+    }
+       intervalo = setInterval(function () {
+            contador.innerText = "Tiempo restante: " + tiempoRestante + " segundos";
+            let porcentaje = (tiempoRestante / tiempoTotal) * 100;
+            barraTiempo.style.width = porcentaje + "%";
+
+            tiempoRestante--;
+
+            if (tiempoRestante < 0) {
+                clearInterval(intervalo);
+                avanzarPregunta(); // Avanza a la siguiente pregunta cuando el tiempo acabe
+            }
+        }, 1000);
+    }
+
+    function avanzarPregunta() {//function pa las preguntas
+        if (indicePreguntaActual < preguntas.length - 1) {
+            indicePreguntaActual++;
+            mostrarPregunta(indicePreguntaActual);
+            tiempoRestante = @ViewBag.TiempoPorPregunta; // Restablecer tiempo
+            iniciarTemporizador(); // Reiniciar el temporizador para la siguiente pregunta
+        } else {
+            // Si no hay más preguntas, se envia el form pa fimalizar
+            document.getElementById("triviaForm").submit();
+        }
+    }
+
+    document.getElementById("enviarRespuestaBtn").addEventListener("click", function() {
+        avanzarPregunta(); // Avanzar a la siguiente pregunta al hacer clic en el botón
+    });
+
+    window.onload = function() {
+        mostrarPregunta(indicePreguntaActual); // Mostrar la primera pregunta
+        iniciarTemporizador();
+    }
+</script>

@@ -1,0 +1,127 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+<head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="~/css/estilos.css" asp-append-version="true" />
+</head>
+<body style="background-color:black">
+    <br />
+    <div style="width:700px">
+        <div class="text-center">
+            <h1 style="color:white" class="display-4">Welcome</h1>
+            <h2 style="color:darkviolet" class="display-6"><b>@ViewBag.NombreUsuario</b></h2>
+        </div>
+        <br />
+        <br />
+        <br />
+
+        <hr style="color:darkviolet;border:2px" />
+        <div class="text-center">
+            <h3 style="color:white">Iniciar Juego</h3>
+            <h3><a style="color:darkorchid;text-decoration:none" href="@Url.Action("SeleccionarCategoriaYDificultad", "Trivia")">👾🎮 START 🕹️▶️</a></h3>
+            <br />
+            <h3><a style="color:darkviolet;text-decoration:none" href="@Url.Action("Index","OpenTrivia")">⚡🎮Partida Rapida🕹️⚡</a></h3>
+            <hr style="color:darkviolet;border:2px" />
+        </div>
+
+        <div class="text-center">
+            <h3 style="color:white">Global</h3>
+            <h3><a style="color:darkviolet;text-decoration:none" href="@Url.Action("IndexGame", "Estadistica")">🏆Global</a></h3>
+        </div>
+        <hr style="color:darkviolet;border:2px" />
+        <div class="text-center">
+            <h3 style="color:white">Dato Curioso🔎</h3>
+            <br />
+            <button style="background-color:rgba(10, 10, 30, 0.95);border-color:black" class="klk" onclick="RandomTip()">Mostrar Dato Aleatorio</button>
+            <br />
+            <br />
+            <hr style="color:darkviolet;border:2px" />
+        </div>
+        <!-- Alerta -->
+        <div class="alert" id="alertContainer" style="background-color:darkviolet">
+
+
+
+            <span id="alertContent"></span>
+        </div>
+
+        <!-- Botón para mostrar el tip aleatorio -->
+
+    </div>
+
+</body>
+
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+
+<script>
+    function RandomTip() {
+        // Realiza la solicitud AJAX a la API
+        $.ajax({
+            url: '/api/API/random',  // URL de la API para obtener un tip aleatorio
+            method: 'GET',
+            success: function(response) {
+                console.log(response);  // Verifica la respuesta en la consola
+
+                // Verifica si la respuesta tiene las propiedades 'titulo' y 'descripcion'
+                if (response && response.descripcion) {
+                    var alertContainer = document.getElementById('alertContainer');
+                    var alertContent = document.getElementById('alertContent');
+
+                    // Muestra el contenido de la respuesta
+                    alertContent.textContent = `${response.titulo}\n${response.descripcion}`;
+
+                    // Muestra la alerta
+                    alertContainer.style.display = 'block';
+
+                    // Cierra la alerta después de 5 segundos
+                    setTimeout(function() {
+                        closeAlert();
+                    }, 5000); // 
+                } else {
+                    alert('No se encontró una "descripcion" en la respuesta de la API.');
+                }
+            },
+            error: function() {
+                alert('Hubo un error al obtener el tip.');
+            }
+        });
+    }
+
+    function closeAlert() {
+        var alertContainer = document.getElementById('alertContainer');
+        alertContainer.style.display = 'none'; // Ocultar la alerta
+    }
+</script>
+
+<style>
+    /* Estilo para la alerta */
+    .alert {
+        padding: 15px;
+        background-color: #8a2be2; 
+        color: white;
+        border-radius: 10px;
+        display: none;
+        position: fixed;
+        top: 20%;
+        right: 20px;
+        transform: translateY(-20%);
+        transform:translateX(-45%);
+        z-index: 9999;
+        width: 300px;
+        box-shadow: 0 0 15px #8a2be2;
+        font-family: 'Orbitron', sans-serif;
+    }
+
+        .alert .close-btn {
+            color: white;
+            background: none;
+            border: none;
+            font-size: 18px;
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            cursor: pointer;
+        }
+
+</style>

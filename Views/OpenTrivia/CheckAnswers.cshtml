@@ -1,0 +1,18 @@
+﻿@{
+    ViewData["Title"] = "Resultado";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resultado</title>
+</head>
+<body>
+    <h1>Resultado del Trivia</h1>
+    <p>Tu puntaje es: @Model</p>
+    <a href="@Url.Action("Index", "Home")">Volver al Inicio </a>
+</body>
+</html>

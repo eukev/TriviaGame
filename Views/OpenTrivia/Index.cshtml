@@ -1,0 +1,89 @@
+﻿
+@{
+    ViewData["Title"] = "View";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@model Trivia.Models.TriviaQuestion[]
+
+@{
+    ViewData["Title"] = "Trivia";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia</title>
+    <style>
+        .question-container {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>Preguntas de Trivia</h1>
+    
+    <form method="post" action="/OpenTrivia/CheckAnswers" id="trivia-form">
+        @foreach (var question in Model)
+        {
+            <div class="question-container">
+                <p><strong>Pregunta:</strong> @Html.Raw(question.Question)</p>
+
+                @foreach (var answer in question.IncorrectAnswers)
+                {
+                    <div>
+                        <input type="radio" name="question_@question.Question" value="@answer" /> @answer
+                    </div>
+                }
+
+                <div>
+                    <input type="radio" name="question_@question.Question" value="@question.CorrectAnswer" /> @question.CorrectAnswer
+                </div>
+
+                <hr />
+            </div>
+        }
+
+        <button type="submit" style="display: none;" id="submit-button">Enviar respuestas</button>
+    </form>
+
+    <button id="next-button" onclick="nextQuestion()">Siguiente pregunta</button>
+
+    <script>
+        var currentQuestionIndex = 0; // empieza desde la primera pregunta
+        var questions = document.querySelectorAll('.question-container'); // se obtiene todas las preguntas
+        var nextButton = document.getElementById('next-button');//buttons para poder avanzar entre preguntas
+        var submitButton = document.getElementById('submit-button');
+        
+        // Mostrar la primera pregunta
+        showQuestion(currentQuestionIndex);
+
+        function showQuestion(index) {
+            // Ocultar todas las preguntas
+            questions.forEach(function (question, i) {
+                question.style.display = 'none';
+            });
+            // Mostrar la pregunta actual
+            questions[index].style.display = 'block';
+
+            //valida si ya no hay preguntas para mostrar un botón de envío
+            if (index === questions.length - 1) {
+                nextButton.style.display = 'none'; // Ocultamos el botón "Siguiente pregunta"
+                submitButton.style.display = 'block'; // Mostramos el botón "Enviar respuestas"
+            } else {
+                nextButton.style.display = 'block'; // Mantenemos visible el botón "Siguiente pregunta"
+                submitButton.style.display = 'none'; // Ocultamos el botón "Enviar respuestas"
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                showQuestion(currentQuestionIndex);
+            }
+        }
+    </script>
+</body>
+</html>
